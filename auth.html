@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop - Login / Signup</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+<link rel="preload" href="main.min.css" as="style">
+  <link rel="stylesheet" href="main.css">
+  <style>
+    .auth-container {
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .auth-container h2 {
+      text-align: center;
+    }
+    .auth-container form {
+      display: flex;
+      flex-direction: column;
+    }
+    .auth-container input, .auth-container button, .auth-container textarea, .auth-container select {
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 1rem;
+    }
+    .auth-container p {
+      text-align: center;
+    }
+    .error {
+      color: red;
+      font-size: 0.9rem;
+      margin-top: -8px;
+    }
+    @media(max-width: 600px) {
+      .auth-container {
+        margin: 20px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-container">
+    <!-- Login Form -->
+    <form id="login-form">
+      <h2>Login</h2>
+      <label>Email</label>
+      <input type="email" id="login-email" required>
+      <label>Password</label>
+      <input type="password" id="login-password" required>
+      <p class="error" id="login-error"></p>
+      <button type="submit">Login</button>
+      <p>Don’t have an account? <a href="#" id="show-signup">Sign up</a></p>
+    </form>
+
+    <!-- Signup Form -->
+    <form id="signup-form" style="display: none;">
+      <h2>Sign Up</h2>
+      <label>Full Name</label>
+      <input type="text" id="signup-name" required>
+      <label>Email</label>
+      <input type="email" id="signup-email" required>
+      <label>Password</label>
+      <input type="password" id="signup-password" required>
+      <label>Confirm Password</label>
+      <input type="password" id="signup-confirm" required>
+      <p class="error" id="signup-error"></p>
+      <button type="submit">Sign Up</button>
+      <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+    </form>
+  </div>
+
+  <script type="module" src="auth.js" defer></script>
+
+</body>
+</html>

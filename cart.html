@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop - Cart</title>
+  <link rel="stylesheet" href="main.css">
+  <style>
+    /* Basic styling for cart page */
+    .cart-section { max-width: 1100px; margin: 32px auto; padding: 24px; }
+    .cart-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #ddd; }
+    .cart-item img { width: 80px; height: 80px; object-fit: contain; border-radius: 8px; }
+    .cart-item-info { flex: 1; margin-left: 16px; }
+    .cart-item-actions button { margin-left: 6px; padding: 4px 10px; border: none; border-radius: 6px; cursor: pointer; }
+    #checkout-btn { margin-top: 20px; padding: 12px 20px; background: #2563eb; color: #fff; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+    #checkout-btn:disabled { background: #999; cursor: not-allowed; }
+    @media(max-width:768px){ .cart-item { flex-direction: column; align-items: flex-start; } .cart-item img { margin-bottom: 8px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <img src="https://i.pinimg.com/736x/6e/79/f4/6e79f4854bd0aba7698b9fda5d7ad8e3.jpg" width="100">
+      <h5>myshop</h5>
+    </div>
+    <nav class="nav" id="nav-menu">
+      <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="auth.html" id="auth-link">Login</a></li>
+      </ul>
+      <!-- 🔹 Cart Count synced here -->
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="Search...">
+        <i class="fas fa-search"></i>
+      </div>
+      <div class="cart">
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+        <span id="cart-badge" class="badge">0</span>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cart Section -->
+  <section class="cart-section">
+    <h2>🛒 My Cart</h2>
+    <a href="index.html">← Continue Shopping</a>
+    <span>Items in Cart: <span id="cart-count">0</span></span>
+
+    <div id="cart-items"></div>
+    <h3>Total: ₹<span id="cart-total">0</span></h3>
+    <button id="checkout-btn">Proceed to Checkout</button>
+  </section>
+
+  <script src="auth.js"></script>
+  <script>
+    // ----- Cart Helpers -----
+    function getCart() {
+      return JSON.parse(localStorage.getItem("cart") || "[]");
+    }
+    function setCart(cart) {
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+    }
+    function updateCartCount() {
+      const cart = getCart();
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.querySelectorAll("#cart-count").forEach(el => el.textContent = totalItems);
+      document.querySelector("#cart-badge").textContent = totalItems;
+    }
+
+    // ----- Render Cart -----
+    const cartContainer = document.getElementById("cart-items");
+    const totalSpan = document.getElementById("cart-total");
+    const checkoutBtn = document.getElementById("checkout-btn");
+
+    function renderCart() {
+      const cart = getCart();
+      cartContainer.innerHTML = "";
+      let totalAmount = 0;
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+        totalSpan.textContent = 0;
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+
+      cart.forEach((item, index) => {
+        totalAmount += item.price * item.quantity;
+
+        const div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <div class="cart-item-info">
+            <p><strong>${item.name}</strong></p>
+            <p>Price: ₹${item.price} | Size: ${item.size} | Color: ${item.color}</p>
+            <p>Quantity: 
+              <button onclick="decreaseQuantity(${index})">−</button>
+              <span>${item.quantity}</span>
+              <button onclick="increaseQuantity(${index})">+</button>
+            </p>
+          </div>
+          <div class="cart-item-actions">
+            <button onclick="removeItem(${index})">Remove</button>
+          </div>
+        `;
+        cartContainer.appendChild(div);
+      });
+
+      totalSpan.textContent = totalAmount;
+      setCart(cart); // save updates
+    }
+
+    // ----- Cart Actions -----
+    function increaseQuantity(i) {
+      const cart = getCart();
+      cart[i].quantity++;
+      renderCart();
+    }
+    function decreaseQuantity(i) {
+      const cart = getCart();
+      if (cart[i].quantity > 1) cart[i].quantity--;
+      else cart.splice(i, 1);
+      renderCart();
+    }
+    function removeItem(i) {
+      const cart = getCart();
+      cart.splice(i, 1);
+      renderCart();
+    }
+
+    // ----- Checkout -----
+    checkoutBtn.addEventListener("click", () => {
+      const cart = getCart();
+      if (cart.length === 0) return;
+      // Redirect to checkout page
+      window.location.href = "checkout.html";
+    });
+
+    // ----- Initialize -----
+    renderCart();
+    updateCartCount();
+  </script>
+
+</body>
+</html>

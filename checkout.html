@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop - Checkout</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+<link rel="preload" href="main.min.css" as="style">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <h2>🧾 Checkout</h2>
+    <nav>
+      <a href="cart.html">← Back to Cart</a>
+      <span>Items in Cart: <span id="cart-count">0</span></span>
+      <span id="auth-links"></span>
+    </nav>
+  </header>
+
+  <!-- Checkout Section -->
+  <section class="checkout-section">
+    <!-- 🔹 User info will show here -->
+    <p id="checkout-user"></p>
+
+    <!-- Cart items -->
+    <div id="checkout-items"></div>
+
+    <!-- Checkout Form -->
+    <form id="checkout-form" class="checkout-form">
+      <h3>Shipping Details</h3>
+      <label>
+        Full Name:
+        <input type="text" id="name" required>
+      </label>
+      <label>
+        Email:
+        <input type="email" id="email" required>
+      </label>
+      <label>
+        Address:
+        <textarea id="address" required></textarea>
+      </label>
+      <label>
+        Payment Method:
+        <select id="payment" required>
+          <option value="">Select</option>
+          <option value="cod">Cash on Delivery</option>
+          <option value="card">Credit/Debit Card</option>
+          <option value="upi">UPI</option>
+        </select>
+      </label>
+    </form>
+
+    <!-- Order Summary -->
+    <div class="checkout-summary">
+      <h3>Total: ₹<span id="checkout-total">0.00</span></h3>
+      <button id="confirm-btn">Confirm Order</button>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+  <script src="checkout.js" defer></script>
+</body>
+</html>
